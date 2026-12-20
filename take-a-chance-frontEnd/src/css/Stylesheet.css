@@ -1,0 +1,426 @@
+/* =========================================
+   =========== VARIABLER & TEMA ============
+   ========================================= */
+
+:root {
+  /* Farver */
+  --bg: linear-gradient(135deg,
+      #013B25,
+      #046A38,
+      #50C878,
+      #087443,
+      #013B25);
+
+  --lt: #f1ece6;
+  --tc: #000000;
+
+  --fg: #211833;
+
+  --card-bg: linear-gradient(135deg,
+      #55565A,
+      #A7A9AC,
+      #F5F5F5,
+      #BFC1C3,
+      #77797C,
+      #E5E4E2);
+
+
+  /* Skrifttyper */
+  --font-main: 'Poppins', sans-serif;
+  --font-heading: 'Fredoka', sans-serif;
+
+  /* Skriftstørrelser */
+  --font-size-small: 0.85rem;
+  --font-size-normal: 1rem;
+  --font-size-large: 1.5rem;
+  --font-size-heading: 2rem;
+
+  /* Knapper */
+  --button-size: 150px;
+  --button-font-size: 18px;
+
+  /* Afstande */
+  --spacing-small: 8px;
+  --spacing-normal: 16px;
+  --spacing-large: 24px;
+
+  /* Generelle størrelser */
+  --page-padding: 2% 4%;
+  --card-padding: 30px;
+
+  /* Spilbræt størrelse*/
+  --board-max-width: 700px;
+
+/* mobil størrelse */
+ --mobil-size: 852px;
+}
+
+
+body.dark {
+  --bg: linear-gradient(135deg,
+      #080D2B,
+      #101B46,
+      #18285B,
+      #0A1235,
+      #080D2B);
+
+  --tc: #000000;
+  --fg: #f0e4e4;
+  --lt: #b99507;
+
+  --card-bg: linear-gradient(135deg,
+      #8A6414,
+      #D4AF37,
+      #F9E29C,
+      #C5A028,
+      #8A6414);
+
+}
+
+
+/* =========================================
+   ========= GENERELLE ELEMENTER ===========
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--fg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--fg);
+}
+
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+}
+
+.footer {
+  background: transparent;
+  color: var(--fg);
+}
+
+.text-content {
+    white-space: pre-line;
+    text-align: center;
+}
+
+
+/* =========================================
+   ============== NAVIGATION ===============
+   ========================================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1% 2%;
+  width: 100%;
+}
+
+.top-menu {
+  display: flex;
+  align-items: center;
+  gap: 2%;
+}
+
+.top-account {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5%;
+  padding-right: 2%;
+}
+
+.top-account a,
+.top-account button {
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--lt);
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--lt);
+}
+
+.dropdown-container {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--card-bg);
+  color: var(--tc);
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px 16px;
+  white-space: nowrap;
+  z-index: 100;
+}
+.dropdown-container button {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  color: var(--lt);
+  cursor: pointer;
+}
+
+.dropdown-menu a,
+.dropdown-menu button {
+  color: var(--tc);
+}
+
+
+.logout-button {
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--lt);
+  cursor: pointer;
+  padding: 0;
+}
+
+.logout-button:hover {
+  filter: brightness(1.3);
+}
+
+
+
+/* =========================================
+   ============= SPIL-OVERSIGT =============
+   ========================================= */
+
+.games-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 2%;
+  margin: 2%;
+}
+
+.game-display {
+  background: var(--card-bg);
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+  width: 280px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--tc);
+}
+
+.game-display:hover {
+  transform: translateY(-4px);
+  border-color: #888;
+}
+
+.game-display.selected {
+  border-color: #28a745;
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.25);
+}
+
+.game-display-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background-color: #e5e5e5;
+  display: block;
+}
+
+.game-display-content,
+.game-card-content {
+  background: var(--card-bg);
+  padding: 15px;
+  width: 100%;
+  flex: 1;
+}
+
+.game-display-content {
+  text-align: left;
+}
+
+.game-display-content p {
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+}
+
+.game-card-content button {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.game-card-content h1,h2{
+  color: var(--tc)
+}
+
+
+/* =========================================
+  =========== SIDER OG INDHOLD =============
+   ========================================= */
+
+.page-container {
+  width: 100%;
+  padding: var(--page-padding);
+}
+
+.button-Style {
+  border-radius: 8px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  padding: 8px;
+  background: var(--bg);
+  color: var(--lt);
+}
+.button-Style:hover{
+   filter: brightness(1.3);
+  
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 2%;
+  font-size: var(--font-size-heading);
+  
+}
+
+.game-display-large {
+  width: 100%;
+  max-width: 900px;
+  margin: 2% auto;
+  padding: 30px;
+  cursor: default;
+  color: var(--tc);
+}
+
+.box {
+  width: 100%;
+  max-width: 800px;
+  margin: 2% auto;
+  padding: var(--card-padding);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  color: var(--tc);
+  background: var(--card-bg);
+}
+
+.box h1,
+.box h2,
+.box p {
+  color: var(--tc);
+}
+
+/* =========================================
+    =============== TABLET =================
+   ========================================= */
+
+@media (max-width: 1023px) {
+  :root {
+    --font-size-heading: 1.7rem;
+    --button-size: 100px;
+    --button-font-size: 14px;
+    --card-padding: 24px;
+  }
+
+  .navbar {
+    padding: 2% 3%;
+  }
+
+  .top-account {
+    gap: 4%;
+    padding-right: 1%;
+  }
+
+  .games-container {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2%;
+    margin: 3%;
+  }
+}
+
+/* =========================================
+   ================= MOBIL =================
+   ========================================= */
+
+@media (max-width: var(--mobil-size)) {
+  :root {
+    --font-size-heading: 1.4rem;
+    --font-size-large: 1.2rem;
+    --button-size: 90px;
+    --button-font-size: 13px;
+    --page-padding: 4% 5%;
+    --card-padding: 22px;
+  }
+
+  .navbar {
+    padding: 3% 4%;
+  }
+
+  .top-menu,
+  .top-account {
+    gap: 3%;
+    padding-right: 1%;
+    font-size: 14px;
+  }
+
+  .games-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin: 4%;
+  }
+
+  .game-display {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .pastel-box {
+    border-radius: 20px;
+  }
+}
+
+/* =========================================
+   SMÅ MOBILER
+   ========================================= */
+
+@media (max-width: 480px) {
+  :root {
+    --font-size-heading: 1.2rem;
+    --button-size: 75px;
+    --button-font-size: 11px;
+    --spacing-normal: 12px;
+  }
+}

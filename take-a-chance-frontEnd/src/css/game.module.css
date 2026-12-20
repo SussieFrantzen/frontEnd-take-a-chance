@@ -1,0 +1,925 @@
+/* =========================================
+   =============== GAME PAGE =============== 
+   ========================================= */
+
+.gamePage {
+  min-height: 0;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  overflow-x: hidden;
+}
+
+.gamePage>.page-title {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+/* =========================================
+   =========== GAME LAYOUT - PC ============
+   ========================================= */
+
+.gameLayout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(150px, 1fr) minmax(0,var(--board-max-width)) minmax(150px, 1fr);
+
+  grid-template-areas:
+    "players board actions"
+    "players board save";
+
+  gap: var(--spacing-normal);
+  align-items: stretch;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.playersColumn {
+  grid-area: players;
+  min-width: 0;
+  width: 85%;
+  padding-left: 10px;
+}
+
+.playersColumn h2 {
+  text-align: center;
+  width: 100%;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.boardColumn {
+  grid-area: board;
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+}
+
+.gameActions {
+  grid-area: actions;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: var(--spacing-normal);
+
+  min-width: 0;
+  padding-right: 10px;
+  padding-bottom: 0;
+
+  transform: translateY(60px);
+}
+
+
+/* ==================================== 
+   =========== SPILBRIKKER ============ 
+   ====================================*/
+.pieceSelection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.pieceSelection button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+}
+
+.pieceSelection button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pieceSelection .pieceSelected {
+  border-color: #4caf50;
+  background: #e8f5e9;
+}
+
+.pieceSelection img {
+  object-fit: contain;
+}
+
+
+
+
+
+
+/* =========================================
+   ============= SPILLERSTATUS =============
+   ========================================= */
+
+.playersGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  margin: 0;
+  width: 100%;
+}
+
+
+.playerCard {
+  background-color: #ffffff;
+  color: #1f2937;
+
+  border: 2px solid #fcd34d;
+  border-radius: 12px;
+
+  padding: 10px 12px;
+
+  width: 100%;
+  min-width: 0;
+
+  text-align: center;
+
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.playerCard h3 {
+  margin-top: 0;
+  margin-bottom: 5px;
+  font-size: 0.95rem;
+}
+
+.playerCard p {
+  margin: 3px 0;
+  font-size: 0.8rem;
+}
+
+.activePlayer {
+  border-color: #f59e0b;
+  box-shadow: 0 3px 8px rgba(245, 159, 11, 0.332);
+  transform: scale(1.02);
+}
+
+.winnerCard {
+  border-color: #eab308;
+  background-color: #fefce8;
+
+  box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+}
+
+.winnerOverlay {
+  position: absolute;
+  z-index: 20;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: min(560px, 90%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.turnLabel {
+  display: inline-block;
+
+  background: #fef3c7;
+  color: #92400e;
+
+  padding: 5px 9px;
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: bold;
+
+  margin-bottom: 8px;
+}
+
+.progressBar {
+  height: 9px;
+
+  background: #e5e7eb;
+  border-radius: 10px;
+
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progressFill {
+  height: 100%;
+
+  background: #16a34a;
+  border-radius: 10px;
+
+  transition: width 0.3s ease;
+}
+
+/* =========================================
+   ============== SPILLEPLADE ==============
+   ========================================= */
+
+.boardStage {
+  position: relative;
+
+  width: 100%;
+  max-width: var(--board-max-width);
+
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+/* =========================================
+   == SPØRGSMÅL OG KORT OVER SPILLEPLADEN ==
+   ========================================= */
+
+.turnResultOverlay {
+  position: absolute;
+  z-index: 10;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: min(560px, 90%);
+  max-height: 85%;
+
+  overflow-y: auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.turnResultOverlay:empty {
+  display: none;
+}
+
+/* =========================================
+   ============= TURN RESULT ===============
+   ========================================= */
+
+.turnResultBox {
+  margin: 0;
+  padding: var(--spacing-normal);
+
+  background: var(--card-bg);
+  color: #1f2937;
+
+  border-radius: 16px;
+  border: 2px solid #ffffff;
+
+  text-align: center;
+  width: 100%;
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.turnResultBox p {
+  margin: 8px 0;
+  font-size: var(--font-size-normal);
+}
+
+.questionBadge {
+  display: inline-block;
+
+  background-color: #e0f2fe;
+  color: #0369a1;
+
+  padding: 4px 12px;
+  border-radius: 999px;
+
+  font-size: var(--font-size-small);
+  font-weight: 600;
+
+  margin-bottom: 10px;
+}
+
+/* =========================================
+   ===== SPILBESKEDER VED TRYK-KNAPPEN =====
+   ========================================= */
+
+.gameMessage {
+  width: 100%;
+  max-width: 300px;
+
+  padding: 12px 16px;
+
+  background-color: #ffffff;
+  color: #1f2937;
+
+  border: 2px solid #fde68a;
+  border-radius: 16px;
+
+  text-align: center;
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+
+  margin-bottom: var(--spacing-normal);
+}
+
+.gameMessage p {
+  margin: 8px 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.gameMessage p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   ========== SPØRGSMÅLSFORMULAR =========== 
+   ========================================= */
+
+.answerForm {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--spacing-small);
+
+  max-width: 360px;
+  margin: var(--spacing-normal) auto 0;
+}
+
+.answerInput {
+  padding: 12px 14px;
+
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+
+  font-size: var(--font-size-normal);
+  outline: none;
+}
+
+.answerInput:focus {
+  border-color: #0284c7;
+}
+
+.answerSubmitBtn {
+  padding: 12px;
+
+  background: var(--bg);
+  color: var(--lt);
+
+  font-weight: bold;
+  font-size: var(--font-size-normal);
+
+  border: none;
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+.answerSubmitBtn:hover {
+  filter: brightness(1.3);
+}
+
+.feedbackCorrect {
+  margin-top: 14px;
+  padding: 12px;
+
+  background: var(--bg);
+  border-radius: 10px;
+  font-weight: 600;
+
+}
+
+.feedbackWrong {
+  margin-top: 14px;
+  padding: 12px;
+
+  background: var(--bg);
+
+  border-radius: 10px;
+  font-weight: 600;
+
+}
+
+.feedbackCorrect p,
+.feedbackWrong p {
+  color: var(--lt);
+}
+
+
+.closeResultBtn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #555;
+
+  padding: 2px 8px;
+}
+
+.closeResultBtn:hover {
+  color: #7f1d1d;
+}
+
+.correctAnswerBox {
+  margin-top: 15px;
+  padding: 12px 15px;
+
+  background: rgba(254, 254, 254, 0.552);
+  border-radius: 6px;
+}
+
+.correctAnswerBox strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--tc);
+}
+
+.correctAnswerBox p {
+  margin: 0;
+  font-weight: bold;
+  color: var(--tc);
+}
+
+
+/* =========================================
+   ============== TRYK-KNAP ================ 
+   ========================================= */
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  width: var(--button-size);
+  height: var(--button-size);
+
+  margin: 0 auto;
+  padding: 10px;
+
+  border-radius: 50%;
+  border: 6px solid #374151;
+
+  font-weight: 800;
+  font-size: var(--button-font-size);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    transform 0.08s ease, box-shadow 0.08s ease, background 0.3s ease;
+
+  box-sizing: border-box;
+}
+
+.actionButton:active:not(:disabled) {
+  transform: translateY(7px);
+}
+
+.actionButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* NEUTRAL */
+
+.neutralBtn {
+  background: radial-gradient(circle at 35% 30%, #d1d5db, #6b7280);
+  color: #ffffff;
+
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+
+  box-shadow:
+    0 9px 0 #374151,
+    0 14px 20px rgba(0, 0, 0, 0.25),
+    inset 0 4px 8px rgba(255, 255, 255, 0.5);
+}
+
+.neutralBtn:hover:not(:disabled) {
+  background: radial-gradient(circle at 35% 30%, #e5e7eb, #4b5563);
+}
+
+.neutralBtn:active:not(:disabled) {
+  box-shadow:
+    0 2px 0 #374151,
+    0 4px 8px rgba(0, 0, 0, 0.25),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+}
+
+/* GO */
+
+.goBtn {
+  background: radial-gradient(circle at 35% 30%, #86efac, #16a34a);
+  color: #ffffff;
+
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+
+  box-shadow:
+    0 9px 0 #14532d,
+    0 0 25px rgba(34, 197, 94, 0.75),
+    inset 0 4px 10px rgba(255, 255, 255, 0.6);
+}
+
+.goBtn:active:not(:disabled) {
+  box-shadow:
+    0 2px 0 #14532d,
+    0 0 15px rgba(34, 197, 94, 0.6),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+/* BAD LUCK */
+
+.badLuckBtn {
+  background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626);
+  color: #ffffff;
+
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+
+  box-shadow:
+    0 9px 0 #7f1d1d,
+    0 0 25px rgba(239, 68, 68, 0.75),
+    inset 0 4px 10px rgba(255, 255, 255, 0.6);
+}
+
+.badLuckBtn:active:not(:disabled) {
+  box-shadow:
+    0 2px 0 #7f1d1d,
+    0 0 15px rgba(239, 68, 68, 0.6),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+
+
+/* =========================================
+   ======== FIGUR I SPILLERSTATUS ========== 
+   ========================================= */
+
+.statusPiece {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 8px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.statusPiece img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.statusInitial {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+
+  background: #2b0d88;
+  color: white;
+
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* =========================================
+   ===== AKTIV SPILLER - GRØN CIRKEL =======
+   ========================================= */
+
+.playerCard {
+  position: relative;
+}
+
+/* =========================================
+   =========== SPILLERINDIKATORER ========== 
+   ========================================= */
+
+.playerCard {
+  position: relative;
+}
+
+.playerIndicators {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.playerIndicators span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playerIndicators span:first-child {
+  font-size: 17px;
+}
+
+.activeIndicator {
+  width: 12px;
+  height: 12px;
+
+  background: #22c55e;
+  border-radius: 50%;
+
+  box-shadow: 0 0 7px rgba(34, 197, 94, 0.6);
+  border: 2px solid white;
+}
+
+/* =========================================
+   ============ GEM OG AFSLUT ==============
+   ========================================= */
+
+.saveRow {
+  grid-area: save;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  width: 100%;
+  align-self: stretch;
+
+  padding-bottom: 0;
+}
+
+.saveButton {
+  display: block;
+
+  width: 100%;
+  max-width: 150px;
+
+  margin: 0;
+  padding: 12px;
+
+  background-color: #e2e8f0;
+  color: #334155;
+
+  font-weight: 700;
+  font-size: var(--font-size-normal);
+
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.saveButton:hover {
+  background-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.saveButton:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   ============ VINDER-BANNER ============== 
+   ========================================= */
+
+.goalBanner {
+  margin: 20px 0;
+  padding: 22px;
+
+  background: linear-gradient(135deg, #fef08a, #fde047);
+  color: #713f12;
+
+  border: 3px solid #eab308;
+  border-radius: 18px;
+
+  text-align: center;
+
+  box-shadow: 0 6px 20px rgba(234, 179, 8, 0.35);
+}
+
+.goalBanner h2 {
+  margin: 0 0 8px;
+  font-size: var(--font-size-large);
+}
+
+.goalBanner p {
+  margin: 0 0 16px;
+  font-size: var(--font-size-normal);
+}
+
+/* =========================================
+   =============== Tekst ===================
+   ========================================= */
+
+   .textColorToBg{
+    font-family: var(--font-main);
+    color: var(--lt);
+   }
+  
+
+
+
+/* =========================================
+   ============ TABLET OG MOBIL ============ 
+   ========================================= */
+
+@media (max-width: 1100px) {
+
+  .gameLayout {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 150px;
+
+    grid-template-areas:
+      "board board"
+      "players actions"
+      "save save";
+
+    gap: var(--spacing-normal);
+    align-items: start;
+  }
+
+  .boardColumn {
+    grid-area: board;
+    min-width: 100%;
+    min-height: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+  }
+
+  .boardStage {
+  width: 100%;
+  max-width: var(--board-max-width);
+}
+
+  .playersColumn {
+    grid-area: players;
+
+    width: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .playersGrid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .playerCard {
+    flex: 0 1 200px;
+    max-width: 200px;
+  }
+
+  .gameActions {
+    grid-area: actions;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+
+    transform: none;
+    margin-top: 0;
+  }
+
+  .actionButton {
+    width: calc(var(--button-size) * 1.2);
+    height: calc(var(--button-size) * 1.2);
+    font-size: calc(var(--button-font-size) * 1.1);
+    margin: 0;
+  }
+
+  .saveRow {
+    grid-area: save;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    padding: 10px 0 20px;
+  }
+
+  /* =======================================
+   ================ MOBILER ================
+   ========================================= */
+
+  @media (max-width: var(--mobil-size)) {
+
+    .gameLayout {
+      grid-template-columns: minmax(0, 1fr);
+
+      grid-template-areas:
+        "board"
+        "actions"
+        "players"
+        "save";
+
+      gap: var(--spacing-large);
+      align-items: center;
+    }
+
+    .boardColumn {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .boardStage {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .playersGrid {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+
+      justify-content: flex-start;
+      align-items: stretch;
+
+      gap: 12px;
+
+      width: 100%;
+
+      overflow-x: auto;
+      overflow-y: hidden;
+
+      padding: 8px 12px 16px;
+
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+
+      scrollbar-width: thin;
+    }
+
+    .playerCard {
+      flex: 0 0 160px;
+      width: 160px;
+      max-width: 160px;
+
+      scroll-snap-align: start;
+    }
+
+    .gameActions {
+      width: 100%;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 0;
+      transform: none;
+    }
+
+    .actionButton {
+      width: calc(var(--button-size) * 1.15);
+      height: calc(var(--button-size) * 1.15);
+    }
+
+    .saveRow {
+      width: 100%;
+    }
+  }
+
+}

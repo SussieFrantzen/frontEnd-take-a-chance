@@ -1,0 +1,105 @@
+/* =========================================
+   ============= PC/STANDARD =============== 
+   ========================================= */
+
+
+.navbar{
+  text-align: center;
+  margin-bottom: 3%;
+}
+
+.textColor{
+  font-family: 'Fredoka', sans-serif;
+  font-style: italic;
+}
+
+.textColor p{
+  color: var(--lt);
+}
+
+
+.gamesContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 25px;
+  width: 100%;
+  max-width: 900px; /* for at kunne ændre antal rækker */
+  margin: 0 auto;
+}
+
+.gameDisplay {
+  background-color: var(--card-bg);
+  border: 2px solid #dddddd82;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+  width: 280px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  color: var(--tc);
+}
+
+.gameDisplay:hover {
+  transform: translateY(-4px);
+  border-color: #c26f11;
+   filter: brightness(1.2);
+}
+
+.game-display-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background-color: #e5e5e5;
+  display: block;
+  border-radius: 12px;
+}
+
+.game-display-content {
+  padding: 15px;
+  text-align: left;
+}
+
+.game-display-content p{
+  color: var(--tc);
+}
+
+
+.descripstion-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+
+/* =========================================
+   =========== TABLET (1100px) =============
+   ========================================= */
+@media (max-width: 1100px) {
+  .gamesContainer {
+    max-width: 620px; /* Plads til max 2 kort pr. række på tablet */
+  }
+}
+
+/* =========================================
+   ================= MOBIL =================  
+   ========================================= */
+@media (max-width: 852px) {
+  .gamesContainer {
+    flex-wrap: nowrap;           
+    justify-content: flex-start; 
+    overflow-x: auto;           
+    scroll-snap-type: x mandatory; 
+    padding: 10px 5% 20px 5%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .gameDisplay {
+    flex: 0 0 260px;            
+    scroll-snap-align: center; 
+  }
+}

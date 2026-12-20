@@ -1,0 +1,82 @@
+
+/* ====================================
+   ============ SPILBRIKKER ===========
+   ==================================== */
+
+.pieceSelection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+/* Standard spillebrik */
+.pieceOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  padding: 10px;
+
+  border: 2px solid #ddd;
+  border-radius: 12px;
+
+  background: white;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+/* Billeder */
+.pieceOption img {
+  object-fit: contain;
+}
+
+/* Hover */
+.pieceOption:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+/* ====================================
+   ===== EGEN VALGTE SPILLEBRIK =======
+   ==================================== */
+
+/* Spillerens egen valgte brik */
+.pieceOption.pieceSelected {
+  border: 3px solid #16a34a !important;
+  background: #dcfce7 !important;
+  box-shadow: 0 0 12px rgba(22, 163, 74, 0.5);
+
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.pieceOption.pieceSelected span {
+  color: #166534 !important;
+  font-weight: bold;
+}
+
+/* ====================================
+   ===== SPILLEBRIK VALGT AF ANDRE ====
+   ==================================== */
+
+.pieceTaken {
+  background: #374151;
+  border-color: #1f2937;
+
+  opacity: 0.4;
+  filter: grayscale(100%) brightness(60%);
+
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pieceTaken span {
+  color: white;
+}
+
+/* Deaktiverede brikker */
+.pieceOption:disabled {
+  cursor: not-allowed;
+}

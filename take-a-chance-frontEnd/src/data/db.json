@@ -1,0 +1,38 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Steve",
+      "email": "steve@test.com"
+    },
+    {
+      "name": "Barry",
+      "email": "the@flash.dk",
+      "password": "1234",
+      "id": "H1Yw5qmHW3s",
+      "age": 29
+    }
+  ],
+  "games": [
+    {
+      "user_id": "H1Yw5qmHW3s",
+      "game_board_id": 1,
+      "game_name": "Take a Chance",
+      "id": "1dc3BtcAtio"
+    }
+  ],
+  "players": [
+    {
+      "name": "Barry",
+      "age": 29,
+      "user_id": "H1Yw5qmHW3s",
+      "game_id": "1dc3BtcAtio",
+      "points": 0,
+      "position": 0,
+      "shieldofdestiny": false,
+      "has_played_before": false,
+      "id": "5T2knz822aQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
